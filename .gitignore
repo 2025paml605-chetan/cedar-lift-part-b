@@ -1,0 +1,10 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+eval/results/
+models/cache/
+artifacts/
+/part_b_colab_source.zip
+/docs/Part_B_Report_Draft.pdf

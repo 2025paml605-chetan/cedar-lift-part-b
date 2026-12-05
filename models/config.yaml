@@ -1,0 +1,25 @@
+provider: Ollama on Colab
+base_url: http://127.0.0.1:11434
+settings:
+  temperature: 0
+  seed: 42
+  num_ctx: 4096
+  num_predict: 1536
+  timeout_seconds: 420
+model_variants:
+  qwen:
+    family: Qwen
+    model: qwen2.5:3b
+    adapter: Return the final JSON object directly and keep the role names and enumerations exact.
+    strip_think_tags: false
+  deepseek:
+    family: DeepSeek
+    model: deepseek-r1:1.5b
+    adapter: Put the final schema-compliant object in the answer channel. Any internal reasoning stays separate.
+    strip_think_tags: true
+  gpt_oss:
+    family: OpenAI gpt-oss
+    model: gpt-oss:20b
+    adapter: Use the Harmony final channel for the single JSON object.
+    strip_think_tags: false
+    think: low
