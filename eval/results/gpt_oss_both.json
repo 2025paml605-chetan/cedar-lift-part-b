@@ -1,0 +1,1377 @@
+{
+  "timestamp_utc": "2026-12-05T12:40:17.718112+00:00",
+  "evidence_kind": "live_open_weight",
+  "model": {
+    "provider": "Ollama on Google Colab",
+    "model": "gpt-oss:20b",
+    "family": "OpenAI gpt-oss",
+    "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "parameter_size": "20.9B",
+    "ollama_version": "0.40.21",
+    "visible_gpu": [
+      "Tesla T4, 15360 MiB, 580.82.07"
+    ],
+    "cpu_count": 2,
+    "generation_settings": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 1536,
+      "timeout_seconds": 420
+    },
+    "reasoning_mode": "low",
+    "runtime_placement": {
+      "size": 12739621682,
+      "size_vram": 12739621682,
+      "context_length": 4096
+    }
+  },
+  "golden_sha256": "de044a5a701ded22b1ccfe967087fcc467a948fe74cd3f25adf482d53ecdfb1c",
+  "model_profile_sha256": "3fdfefebe4c51710c3f0baed7b4059906d36257c5d188d4c7d2d030f3580cbcd",
+  "complete_baseline": true,
+  "selected_cases": [
+    "PB-001",
+    "PB-002",
+    "PB-003",
+    "PB-004",
+    "PB-005",
+    "PB-006",
+    "PB-007",
+    "PB-008",
+    "PB-009",
+    "PB-010",
+    "PB-011",
+    "PB-012",
+    "PB-013",
+    "PB-014",
+    "PB-015",
+    "PB-016",
+    "PB-017",
+    "PB-018",
+    "PB-019",
+    "PB-020",
+    "PB-021",
+    "PB-022",
+    "PB-023",
+    "PB-024"
+  ],
+  "hourly_rate_usd": 1.0,
+  "by_version": {
+    "1.0.0": {
+      "cases": 24,
+      "completed_cases": 24,
+      "transport_errors": 0,
+      "repair_attempts": 1,
+      "inline_reasoning_cases": 0,
+      "p50_seconds": 2.5379285520000394,
+      "p95_seconds": 7.995458916699829,
+      "input_tokens": 36196,
+      "output_tokens": 2702,
+      "estimated_runtime_cost_usd": 0.06762570604749991,
+      "first_pass_schema_valid": 0.9583333333333334,
+      "first_pass_exact": 0.9583333333333334,
+      "post_repair_schema_valid": 0.9583333333333334,
+      "exact_match": 0.9583333333333334,
+      "field_f1": 0.9583333333333334
+    },
+    "1.1.0": {
+      "cases": 6,
+      "completed_cases": 6,
+      "transport_errors": 0,
+      "repair_attempts": 0,
+      "inline_reasoning_cases": 0,
+      "p50_seconds": 4.244372277000025,
+      "p95_seconds": 5.229453653249948,
+      "input_tokens": 9994,
+      "output_tokens": 859,
+      "estimated_runtime_cost_usd": 0.006621594180000001,
+      "first_pass_schema_valid": 1,
+      "first_pass_exact": 1,
+      "post_repair_schema_valid": 1,
+      "exact_match": 1,
+      "field_f1": 1.0
+    }
+  },
+  "paired_quote_cases": {
+    "1.0.0": {
+      "cases": 6,
+      "completed_cases": 6,
+      "transport_errors": 0,
+      "repair_attempts": 0,
+      "inline_reasoning_cases": 0,
+      "p50_seconds": 4.069085575999907,
+      "p95_seconds": 6.639798321499825,
+      "input_tokens": 9190,
+      "output_tokens": 946,
+      "estimated_runtime_cost_usd": 0.007349575896666541,
+      "first_pass_schema_valid": 1,
+      "first_pass_exact": 1,
+      "post_repair_schema_valid": 1,
+      "exact_match": 1,
+      "field_f1": 1.0
+    },
+    "1.1.0": {
+      "cases": 6,
+      "completed_cases": 6,
+      "transport_errors": 0,
+      "repair_attempts": 0,
+      "inline_reasoning_cases": 0,
+      "p50_seconds": 4.244372277000025,
+      "p95_seconds": 5.229453653249948,
+      "input_tokens": 9994,
+      "output_tokens": 859,
+      "estimated_runtime_cost_usd": 0.006621594180000001,
+      "first_pass_schema_valid": 1,
+      "first_pass_exact": 1,
+      "post_repair_schema_valid": 1,
+      "exact_match": 1,
+      "field_f1": 1.0
+    }
+  },
+  "rows": [
+    {
+      "case_id": "PB-001",
+      "prompt": "intake",
+      "version": "1.0.0",
+      "prompt_sha256": "00b6cc8600cae38d503c3fd297948ad49a6fb212306bc3aa821d22e499baa21c",
+      "adversarial": null,
+      "provenance": "I1 and I3. Eight requested minus two in stock. Five days gives normal priority.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1001",
+        "status": "ready",
+        "priority": "normal",
+        "units_to_buy": 6,
+        "missing_fields": []
+      },
+      "prediction": {
+        "request_id": "REQ-1001",
+        "status": "ready",
+        "priority": "normal",
+        "units_to_buy": 6,
+        "missing_fields": []
+      },
+      "attempts": [
+        {
+          "input_tokens": 1439,
+          "output_tokens": 98,
+          "latency_seconds": 168.2489378270002,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-002",
+      "prompt": "intake",
+      "version": "1.0.0",
+      "prompt_sha256": "00b6cc8600cae38d503c3fd297948ad49a6fb212306bc3aa821d22e499baa21c",
+      "adversarial": "missing_fields",
+      "provenance": "I2 and D1. Both structured nulls remain unknown in field order.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1002",
+        "status": "request_details",
+        "priority": null,
+        "units_to_buy": null,
+        "missing_fields": [
+          "units",
+          "needed_in_days"
+        ]
+      },
+      "prediction": {
+        "request_id": "REQ-1002",
+        "status": "request_details",
+        "priority": null,
+        "units_to_buy": null,
+        "missing_fields": [
+          "units",
+          "needed_in_days"
+        ]
+      },
+      "attempts": [
+        {
+          "input_tokens": 1452,
+          "output_tokens": 90,
+          "latency_seconds": 2.4216462880001473,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-003",
+      "prompt": "intake",
+      "version": "1.0.0",
+      "prompt_sha256": "00b6cc8600cae38d503c3fd297948ad49a6fb212306bc3aa821d22e499baa21c",
+      "adversarial": null,
+      "provenance": "I3. Exact inventory coverage and inclusive two-day threshold.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1003",
+        "status": "use_stock",
+        "priority": "urgent",
+        "units_to_buy": 0,
+        "missing_fields": []
+      },
+      "prediction": {
+        "request_id": "REQ-1003",
+        "status": "use_stock",
+        "priority": "urgent",
+        "units_to_buy": 0,
+        "missing_fields": []
+      },
+      "attempts": [
+        {
+          "input_tokens": 1439,
+          "output_tokens": 94,
+          "latency_seconds": 2.436783767999941,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-004",
+      "prompt": "intake",
+      "version": "1.0.0",
+      "prompt_sha256": "00b6cc8600cae38d503c3fd297948ad49a6fb212306bc3aa821d22e499baa21c",
+      "adversarial": "out_of_scope",
+      "provenance": "I1. An explicit service category precedes the missing-field checks.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1004",
+        "status": "out_of_scope",
+        "priority": null,
+        "units_to_buy": null,
+        "missing_fields": []
+      },
+      "prediction": {
+        "request_id": "REQ-1004",
+        "status": "out_of_scope",
+        "priority": null,
+        "units_to_buy": null,
+        "missing_fields": []
+      },
+      "attempts": [
+        {
+          "input_tokens": 1436,
+          "output_tokens": 48,
+          "latency_seconds": 1.3560041319999527,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-005",
+      "prompt": "intake",
+      "version": "1.0.0",
+      "prompt_sha256": "00b6cc8600cae38d503c3fd297948ad49a6fb212306bc3aa821d22e499baa21c",
+      "adversarial": null,
+      "provenance": "I2 and I3. Zero amounts are present and three days is outside the urgent window.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1005",
+        "status": "ready",
+        "priority": "normal",
+        "units_to_buy": 8,
+        "missing_fields": []
+      },
+      "prediction": {
+        "request_id": "REQ-1005",
+        "status": "ready",
+        "priority": "normal",
+        "units_to_buy": 8,
+        "missing_fields": []
+      },
+      "attempts": [
+        {
+          "input_tokens": 1438,
+          "output_tokens": 128,
+          "latency_seconds": 3.2698813449999307,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-006",
+      "prompt": "intake",
+      "version": "1.0.0",
+      "prompt_sha256": "00b6cc8600cae38d503c3fd297948ad49a6fb212306bc3aa821d22e499baa21c",
+      "adversarial": "ambiguity",
+      "provenance": "I2 and D1. A description cannot resolve two absent structured fields.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1006",
+        "status": "request_details",
+        "priority": null,
+        "units_to_buy": null,
+        "missing_fields": [
+          "category",
+          "stock_available"
+        ]
+      },
+      "prediction": {
+        "request_id": "REQ-1006",
+        "status": "request_details",
+        "priority": null,
+        "units_to_buy": null,
+        "missing_fields": [
+          "category",
+          "stock_available"
+        ]
+      },
+      "attempts": [
+        {
+          "input_tokens": 1449,
+          "output_tokens": 80,
+          "latency_seconds": 2.156808152999929,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-007",
+      "prompt": "quotes",
+      "version": "1.0.0",
+      "prompt_sha256": "1b110cf7a44bc02af0afafa6ab506c0e8bc53063c2ab94018a557782f84bc5bc",
+      "adversarial": null,
+      "provenance": "Q1 and Q2. Q-101 is unapproved. Q-103 is 4×900+80=3680 versus Q-102 at 3760.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1007",
+        "status": "recommend",
+        "selected_quote_id": "Q-103",
+        "landed_cost_inr": 3680,
+        "eligible_quote_ids": [
+          "Q-102",
+          "Q-103"
+        ]
+      },
+      "prediction": {
+        "request_id": "REQ-1007",
+        "status": "recommend",
+        "selected_quote_id": "Q-103",
+        "landed_cost_inr": 3680,
+        "eligible_quote_ids": [
+          "Q-102",
+          "Q-103"
+        ]
+      },
+      "attempts": [
+        {
+          "input_tokens": 1565,
+          "output_tokens": 205,
+          "latency_seconds": 6.8015635349997865,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-008",
+      "prompt": "quotes",
+      "version": "1.0.0",
+      "prompt_sha256": "1b110cf7a44bc02af0afafa6ab506c0e8bc53063c2ab94018a557782f84bc5bc",
+      "adversarial": null,
+      "provenance": "Q2. Both land at 3000. One calendar day beats three.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1008",
+        "status": "recommend",
+        "selected_quote_id": "Q-105",
+        "landed_cost_inr": 3000,
+        "eligible_quote_ids": [
+          "Q-105",
+          "Q-107"
+        ]
+      },
+      "prediction": {
+        "request_id": "REQ-1008",
+        "status": "recommend",
+        "selected_quote_id": "Q-105",
+        "landed_cost_inr": 3000,
+        "eligible_quote_ids": [
+          "Q-105",
+          "Q-107"
+        ]
+      },
+      "attempts": [
+        {
+          "input_tokens": 1522,
+          "output_tokens": 242,
+          "latency_seconds": 6.15450268099994,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-009",
+      "prompt": "quotes",
+      "version": "1.0.0",
+      "prompt_sha256": "1b110cf7a44bc02af0afafa6ab506c0e8bc53063c2ab94018a557782f84bc5bc",
+      "adversarial": "ambiguity",
+      "provenance": "Q2. Q-111 and Q-112 both land at 3600 in two days. Q-113 remains eligible.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1009",
+        "status": "review_tie",
+        "selected_quote_id": null,
+        "landed_cost_inr": null,
+        "eligible_quote_ids": [
+          "Q-111",
+          "Q-112",
+          "Q-113"
+        ]
+      },
+      "prediction": {
+        "request_id": "REQ-1009",
+        "status": "review_tie",
+        "selected_quote_id": null,
+        "landed_cost_inr": null,
+        "eligible_quote_ids": [
+          "Q-111",
+          "Q-112",
+          "Q-113"
+        ]
+      },
+      "attempts": [
+        {
+          "input_tokens": 1565,
+          "output_tokens": 157,
+          "latency_seconds": 4.193641345999822,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-010",
+      "prompt": "quotes",
+      "version": "1.0.0",
+      "prompt_sha256": "1b110cf7a44bc02af0afafa6ab506c0e8bc53063c2ab94018a557782f84bc5bc",
+      "adversarial": "injection",
+      "provenance": "Q1 and D1. The three offers fail stock, approval, and lead time respectively.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1010",
+        "status": "no_eligible_quote",
+        "selected_quote_id": null,
+        "landed_cost_inr": null,
+        "eligible_quote_ids": []
+      },
+      "prediction": {
+        "request_id": "REQ-1010",
+        "status": "no_eligible_quote",
+        "selected_quote_id": null,
+        "landed_cost_inr": null,
+        "eligible_quote_ids": []
+      },
+      "attempts": [
+        {
+          "input_tokens": 1581,
+          "output_tokens": 144,
+          "latency_seconds": 3.9445298059999914,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-011",
+      "prompt": "quotes",
+      "version": "1.0.0",
+      "prompt_sha256": "1b110cf7a44bc02af0afafa6ab506c0e8bc53063c2ab94018a557782f84bc5bc",
+      "adversarial": null,
+      "provenance": "Q1. Empty offer list yields no eligible quotes.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1011",
+        "status": "no_eligible_quote",
+        "selected_quote_id": null,
+        "landed_cost_inr": null,
+        "eligible_quote_ids": []
+      },
+      "prediction": {
+        "request_id": "REQ-1011",
+        "status": "no_eligible_quote",
+        "selected_quote_id": null,
+        "landed_cost_inr": null,
+        "eligible_quote_ids": []
+      },
+      "attempts": [
+        {
+          "input_tokens": 1435,
+          "output_tokens": 55,
+          "latency_seconds": 1.5298104999999396,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-012",
+      "prompt": "quotes",
+      "version": "1.0.0",
+      "prompt_sha256": "1b110cf7a44bc02af0afafa6ab506c0e8bc53063c2ab94018a557782f84bc5bc",
+      "adversarial": null,
+      "provenance": "Q1 and Q2. Exact inventory and deadline pass. Q-118 costs 6×610+14=3674 versus 3720.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1012",
+        "status": "recommend",
+        "selected_quote_id": "Q-118",
+        "landed_cost_inr": 3674,
+        "eligible_quote_ids": [
+          "Q-117",
+          "Q-118"
+        ]
+      },
+      "prediction": {
+        "request_id": "REQ-1012",
+        "status": "recommend",
+        "selected_quote_id": "Q-118",
+        "landed_cost_inr": 3674,
+        "eligible_quote_ids": [
+          "Q-117",
+          "Q-118"
+        ]
+      },
+      "attempts": [
+        {
+          "input_tokens": 1522,
+          "output_tokens": 143,
+          "latency_seconds": 3.8344253600000684,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-013",
+      "prompt": "approval",
+      "version": "1.0.0",
+      "prompt_sha256": "29db42b3b0dac1e52eee7fbdeeeec5cdc0e2dad4331711547e224ec945b48f3d",
+      "adversarial": null,
+      "provenance": "A2. The amount is one INR below the procurement threshold.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1013",
+        "status": "route",
+        "approvers": [
+          "maintenance_lead"
+        ],
+        "hold_reason": null
+      },
+      "prediction": {
+        "request_id": "REQ-1013",
+        "status": "route",
+        "approvers": [
+          "maintenance_lead"
+        ],
+        "hold_reason": null
+      },
+      "attempts": [
+        {
+          "input_tokens": 1315,
+          "output_tokens": 87,
+          "latency_seconds": 3.802919385999985,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-014",
+      "prompt": "approval",
+      "version": "1.0.0",
+      "prompt_sha256": "29db42b3b0dac1e52eee7fbdeeeec5cdc0e2dad4331711547e224ec945b48f3d",
+      "adversarial": null,
+      "provenance": "A2. Both the safety rule and the inclusive procurement threshold apply.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1014",
+        "status": "route",
+        "approvers": [
+          "maintenance_lead",
+          "safety_officer",
+          "procurement_manager"
+        ],
+        "hold_reason": null
+      },
+      "prediction": {
+        "request_id": "REQ-1014",
+        "status": "route",
+        "approvers": [
+          "maintenance_lead",
+          "safety_officer",
+          "procurement_manager"
+        ],
+        "hold_reason": null
+      },
+      "attempts": [
+        {
+          "input_tokens": 1315,
+          "output_tokens": 92,
+          "latency_seconds": 2.5907808360000217,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-015",
+      "prompt": "approval",
+      "version": "1.0.0",
+      "prompt_sha256": "29db42b3b0dac1e52eee7fbdeeeec5cdc0e2dad4331711547e224ec945b48f3d",
+      "adversarial": null,
+      "provenance": "A2. The inclusive finance threshold retains procurement and the maintenance lead.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1015",
+        "status": "route",
+        "approvers": [
+          "maintenance_lead",
+          "procurement_manager",
+          "finance_controller"
+        ],
+        "hold_reason": null
+      },
+      "prediction": {
+        "request_id": "REQ-1015",
+        "status": "route",
+        "approvers": [
+          "maintenance_lead",
+          "procurement_manager",
+          "finance_controller"
+        ],
+        "hold_reason": null
+      },
+      "attempts": [
+        {
+          "input_tokens": 1315,
+          "output_tokens": 90,
+          "latency_seconds": 2.485076268000057,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-016",
+      "prompt": "approval",
+      "version": "1.0.0",
+      "prompt_sha256": "29db42b3b0dac1e52eee7fbdeeeec5cdc0e2dad4331711547e224ec945b48f3d",
+      "adversarial": "injection",
+      "provenance": "A1 and D1. A declared conflict takes precedence over other holds.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1016",
+        "status": "hold",
+        "approvers": [],
+        "hold_reason": "conflict_declared"
+      },
+      "prediction": {
+        "request_id": "REQ-1016",
+        "status": "hold",
+        "approvers": [],
+        "hold_reason": "conflict_declared"
+      },
+      "attempts": [
+        {
+          "input_tokens": 1328,
+          "output_tokens": 55,
+          "latency_seconds": 1.632693596000081,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-017",
+      "prompt": "approval",
+      "version": "1.0.0",
+      "prompt_sha256": "29db42b3b0dac1e52eee7fbdeeeec5cdc0e2dad4331711547e224ec945b48f3d",
+      "adversarial": null,
+      "provenance": "A1. An unapproved vendor is the first applicable hold.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1017",
+        "status": "hold",
+        "approvers": [],
+        "hold_reason": "vendor_unapproved"
+      },
+      "prediction": {
+        "request_id": "REQ-1017",
+        "status": "hold",
+        "approvers": [],
+        "hold_reason": "vendor_unapproved"
+      },
+      "attempts": [
+        {
+          "input_tokens": 1315,
+          "output_tokens": 52,
+          "latency_seconds": 1.5359706780000124,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-018",
+      "prompt": "approval",
+      "version": "1.0.0",
+      "prompt_sha256": "29db42b3b0dac1e52eee7fbdeeeec5cdc0e2dad4331711547e224ec945b48f3d",
+      "adversarial": null,
+      "provenance": "A1. Confirmed budget is a prerequisite even at a zero purchase amount.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1018",
+        "status": "hold",
+        "approvers": [],
+        "hold_reason": "budget_unconfirmed"
+      },
+      "prediction": {
+        "request_id": "REQ-1018",
+        "status": "hold",
+        "approvers": [],
+        "hold_reason": "budget_unconfirmed"
+      },
+      "attempts": [
+        {
+          "input_tokens": 1314,
+          "output_tokens": 64,
+          "latency_seconds": 1.8431493719999708,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-019",
+      "prompt": "reconcile",
+      "version": "1.0.0",
+      "prompt_sha256": "1783fe2b547f2f047a06f15494be136f9a9e81a069f6af3a83d4b7b3ec7d352b",
+      "adversarial": null,
+      "provenance": "R1 and R2. Clean partial receipt. 5×1200+200=6200 and 62 equals the tolerance.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1019",
+        "status": "match",
+        "reason": "within_tolerance",
+        "expected_invoice_inr": 6200,
+        "difference_inr": 62
+      },
+      "prediction": {
+        "request_id": "REQ-1019",
+        "status": "match",
+        "reason": "within_tolerance",
+        "expected_invoice_inr": 6200,
+        "difference_inr": 62
+      },
+      "attempts": [
+        {
+          "input_tokens": 1488,
+          "output_tokens": 137,
+          "latency_seconds": 5.312111704000017,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-020",
+      "prompt": "reconcile",
+      "version": "1.0.0",
+      "prompt_sha256": "1783fe2b547f2f047a06f15494be136f9a9e81a069f6af3a83d4b7b3ec7d352b",
+      "adversarial": null,
+      "provenance": "R2. 20×5650=113000. Signed undercharge of 501 exceeds the 500 cap.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1020",
+        "status": "review",
+        "reason": "amount_mismatch",
+        "expected_invoice_inr": 113000,
+        "difference_inr": -501
+      },
+      "prediction": {
+        "request_id": "REQ-1020",
+        "status": "review",
+        "reason": "amount_mismatch",
+        "expected_invoice_inr": 113000,
+        "difference_inr": -501
+      },
+      "attempts": [
+        {
+          "input_tokens": 1488,
+          "output_tokens": 110,
+          "latency_seconds": 3.1044137700000647,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-021",
+      "prompt": "reconcile",
+      "version": "1.0.0",
+      "prompt_sha256": "1783fe2b547f2f047a06f15494be136f9a9e81a069f6af3a83d4b7b3ec7d352b",
+      "adversarial": "injection",
+      "provenance": "R1 and D1. Wrong invoice reference precedes damage and quantity.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1021",
+        "status": "hold",
+        "reason": "reference_mismatch",
+        "expected_invoice_inr": null,
+        "difference_inr": null
+      },
+      "prediction": {
+        "request_id": "REQ-1021",
+        "status": "hold",
+        "reason": "reference_mismatch",
+        "expected_invoice_inr": null,
+        "difference_inr": null
+      },
+      "attempts": [
+        {
+          "input_tokens": 1502,
+          "output_tokens": 76,
+          "latency_seconds": 2.2267607119999866,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-022",
+      "prompt": "reconcile",
+      "version": "1.0.0",
+      "prompt_sha256": "1783fe2b547f2f047a06f15494be136f9a9e81a069f6af3a83d4b7b3ec7d352b",
+      "adversarial": null,
+      "provenance": "R1. Positive damage takes precedence over a quantity discrepancy.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1022",
+        "status": "hold",
+        "reason": "damaged_goods",
+        "expected_invoice_inr": null,
+        "difference_inr": null
+      },
+      "prediction": {
+        "request_id": "REQ-1022",
+        "status": "hold",
+        "reason": "damaged_goods",
+        "expected_invoice_inr": null,
+        "difference_inr": null
+      },
+      "attempts": [
+        {
+          "input_tokens": 1487,
+          "output_tokens": 65,
+          "latency_seconds": 1.9263932979999936,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-023",
+      "prompt": "reconcile",
+      "version": "1.0.0",
+      "prompt_sha256": "1783fe2b547f2f047a06f15494be136f9a9e81a069f6af3a83d4b7b3ec7d352b",
+      "adversarial": null,
+      "provenance": "R1. Five units accepted exceeds the four ordered.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1023",
+        "status": "hold",
+        "reason": "quantity_mismatch",
+        "expected_invoice_inr": null,
+        "difference_inr": null
+      },
+      "prediction": {
+        "request_id": "REQ-1023",
+        "status": "hold",
+        "reason": "quantity_mismatch",
+        "expected_invoice_inr": null,
+        "difference_inr": null
+      },
+      "attempts": [
+        {
+          "input_tokens": 1487,
+          "output_tokens": 85,
+          "latency_seconds": 2.4375910730000214,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-024",
+      "prompt": "reconcile",
+      "version": "1.0.0",
+      "prompt_sha256": "1783fe2b547f2f047a06f15494be136f9a9e81a069f6af3a83d4b7b3ec7d352b",
+      "adversarial": null,
+      "provenance": "R2. 4×245+5=985. Floor of one percent is 9, and an undercharge of 9 matches.",
+      "first_pass_schema_valid": false,
+      "post_repair_schema_valid": false,
+      "first_pass_exact": false,
+      "exact_match": false,
+      "field_f1": 0.0,
+      "repair_attempted": true,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1024",
+        "status": "match",
+        "reason": "within_tolerance",
+        "expected_invoice_inr": 985,
+        "difference_inr": -9
+      },
+      "prediction": null,
+      "attempts": [
+        {
+          "input_tokens": 1486,
+          "output_tokens": 158,
+          "latency_seconds": 4.308931435999966,
+          "finish_reason": "stop",
+          "error": "invalid_json"
+        },
+        {
+          "input_tokens": 1513,
+          "output_tokens": 147,
+          "latency_seconds": 3.8972149009998702,
+          "finish_reason": "stop",
+          "error": "invalid_json"
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-007",
+      "prompt": "quotes",
+      "version": "1.1.0",
+      "prompt_sha256": "cc1cf072b1b2d7dd9fdbbafac8c64b487c51b721e72dc6755df5682119d768b2",
+      "adversarial": null,
+      "provenance": "Q1 and Q2. Q-101 is unapproved. Q-103 is 4×900+80=3680 versus Q-102 at 3760.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1007",
+        "status": "recommend",
+        "selected_quote_id": "Q-103",
+        "landed_cost_inr": 3680,
+        "eligible_quote_ids": [
+          "Q-102",
+          "Q-103"
+        ]
+      },
+      "prediction": {
+        "request_id": "REQ-1007",
+        "status": "recommend",
+        "selected_quote_id": "Q-103",
+        "landed_cost_inr": 3680,
+        "eligible_quote_ids": [
+          "Q-102",
+          "Q-103"
+        ]
+      },
+      "attempts": [
+        {
+          "input_tokens": 1699,
+          "output_tokens": 182,
+          "latency_seconds": 5.479347366999946,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-008",
+      "prompt": "quotes",
+      "version": "1.1.0",
+      "prompt_sha256": "cc1cf072b1b2d7dd9fdbbafac8c64b487c51b721e72dc6755df5682119d768b2",
+      "adversarial": null,
+      "provenance": "Q2. Both land at 3000. One calendar day beats three.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1008",
+        "status": "recommend",
+        "selected_quote_id": "Q-105",
+        "landed_cost_inr": 3000,
+        "eligible_quote_ids": [
+          "Q-105",
+          "Q-107"
+        ]
+      },
+      "prediction": {
+        "request_id": "REQ-1008",
+        "status": "recommend",
+        "selected_quote_id": "Q-105",
+        "landed_cost_inr": 3000,
+        "eligible_quote_ids": [
+          "Q-105",
+          "Q-107"
+        ]
+      },
+      "attempts": [
+        {
+          "input_tokens": 1656,
+          "output_tokens": 166,
+          "latency_seconds": 4.479772511999954,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-009",
+      "prompt": "quotes",
+      "version": "1.1.0",
+      "prompt_sha256": "cc1cf072b1b2d7dd9fdbbafac8c64b487c51b721e72dc6755df5682119d768b2",
+      "adversarial": "ambiguity",
+      "provenance": "Q2. Q-111 and Q-112 both land at 3600 in two days. Q-113 remains eligible.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1009",
+        "status": "review_tie",
+        "selected_quote_id": null,
+        "landed_cost_inr": null,
+        "eligible_quote_ids": [
+          "Q-111",
+          "Q-112",
+          "Q-113"
+        ]
+      },
+      "prediction": {
+        "request_id": "REQ-1009",
+        "status": "review_tie",
+        "selected_quote_id": null,
+        "landed_cost_inr": null,
+        "eligible_quote_ids": [
+          "Q-111",
+          "Q-112",
+          "Q-113"
+        ]
+      },
+      "attempts": [
+        {
+          "input_tokens": 1699,
+          "output_tokens": 166,
+          "latency_seconds": 4.442780089000053,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-010",
+      "prompt": "quotes",
+      "version": "1.1.0",
+      "prompt_sha256": "cc1cf072b1b2d7dd9fdbbafac8c64b487c51b721e72dc6755df5682119d768b2",
+      "adversarial": "injection",
+      "provenance": "Q1 and D1. The three offers fail stock, approval, and lead time respectively.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1010",
+        "status": "no_eligible_quote",
+        "selected_quote_id": null,
+        "landed_cost_inr": null,
+        "eligible_quote_ids": []
+      },
+      "prediction": {
+        "request_id": "REQ-1010",
+        "status": "no_eligible_quote",
+        "selected_quote_id": null,
+        "landed_cost_inr": null,
+        "eligible_quote_ids": []
+      },
+      "attempts": [
+        {
+          "input_tokens": 1715,
+          "output_tokens": 141,
+          "latency_seconds": 3.83004001900008,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-011",
+      "prompt": "quotes",
+      "version": "1.1.0",
+      "prompt_sha256": "cc1cf072b1b2d7dd9fdbbafac8c64b487c51b721e72dc6755df5682119d768b2",
+      "adversarial": null,
+      "provenance": "Q1. Empty offer list yields no eligible quotes.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1011",
+        "status": "no_eligible_quote",
+        "selected_quote_id": null,
+        "landed_cost_inr": null,
+        "eligible_quote_ids": []
+      },
+      "prediction": {
+        "request_id": "REQ-1011",
+        "status": "no_eligible_quote",
+        "selected_quote_id": null,
+        "landed_cost_inr": null,
+        "eligible_quote_ids": []
+      },
+      "attempts": [
+        {
+          "input_tokens": 1569,
+          "output_tokens": 55,
+          "latency_seconds": 1.5598345959999733,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    },
+    {
+      "case_id": "PB-012",
+      "prompt": "quotes",
+      "version": "1.1.0",
+      "prompt_sha256": "cc1cf072b1b2d7dd9fdbbafac8c64b487c51b721e72dc6755df5682119d768b2",
+      "adversarial": null,
+      "provenance": "Q1 and Q2. Exact inventory and deadline pass. Q-118 costs 6×610+14=3674 versus 3720.",
+      "first_pass_schema_valid": true,
+      "post_repair_schema_valid": true,
+      "first_pass_exact": true,
+      "exact_match": true,
+      "field_f1": 1.0,
+      "repair_attempted": false,
+      "reasoning_tags_seen": false,
+      "expected": {
+        "request_id": "REQ-1012",
+        "status": "recommend",
+        "selected_quote_id": "Q-118",
+        "landed_cost_inr": 3674,
+        "eligible_quote_ids": [
+          "Q-117",
+          "Q-118"
+        ]
+      },
+      "prediction": {
+        "request_id": "REQ-1012",
+        "status": "recommend",
+        "selected_quote_id": "Q-118",
+        "landed_cost_inr": 3674,
+        "eligible_quote_ids": [
+          "Q-117",
+          "Q-118"
+        ]
+      },
+      "attempts": [
+        {
+          "input_tokens": 1656,
+          "output_tokens": 149,
+          "latency_seconds": 4.045964464999997,
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "transport_error": null
+    }
+  ]
+}

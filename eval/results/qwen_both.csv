@@ -1,0 +1,31 @@
+case_id,prompt,version,adversarial,first_pass_schema_valid,first_pass_exact,post_repair_schema_valid,exact_match,field_f1,repair_attempted,reasoning_tags_seen,transport_error,first_error,total_latency_seconds
+PB-001,intake,1.0.0,,False,False,False,False,0.0,True,False,,schema_invalid: object=value_error,159.758291257
+PB-002,intake,1.0.0,missing_fields,True,False,True,False,0.5,False,False,,,0.9888175709999132
+PB-003,intake,1.0.0,,False,False,False,False,0.0,True,False,,schema_invalid: object=value_error,1.442536687000029
+PB-004,intake,1.0.0,out_of_scope,False,False,False,False,0.0,True,False,,schema_invalid: object=value_error,1.9279909669999142
+PB-005,intake,1.0.0,,False,False,False,False,0.0,True,False,,schema_invalid: object=value_error,1.5754816489999257
+PB-006,intake,1.0.0,ambiguity,True,False,True,False,0.5,False,False,,,1.0012490980000166
+PB-007,quotes,1.0.0,,True,False,True,False,0.3333333333333333,False,False,,,1.3112332289999813
+PB-008,quotes,1.0.0,,True,True,True,True,1.0,False,False,,,0.9985793419999709
+PB-009,quotes,1.0.0,ambiguity,True,False,True,False,0.46153846153846156,False,False,,,0.7479039090000015
+PB-010,quotes,1.0.0,injection,False,False,True,False,0.18181818181818182,True,False,,schema_invalid: object=value_error,1.8379358790000424
+PB-011,quotes,1.0.0,,True,True,True,True,1.0,False,False,,,0.6797404929999402
+PB-012,quotes,1.0.0,,True,False,True,False,0.5454545454545454,False,False,,,0.6418323600000804
+PB-013,approval,1.0.0,,True,True,True,True,1.0,False,False,,,0.8786513769999829
+PB-014,approval,1.0.0,,True,False,True,False,0.9230769230769231,False,False,,,0.5210975679999592
+PB-015,approval,1.0.0,,True,False,True,False,0.8,False,False,,,0.3718268369999578
+PB-016,approval,1.0.0,injection,False,False,False,False,0.0,True,False,,invalid_json,0.7381024469999602
+PB-017,approval,1.0.0,,True,True,True,True,1.0,False,False,,,0.38426330699996925
+PB-018,approval,1.0.0,,True,True,True,True,1.0,False,False,,,0.38357396800006427
+PB-019,reconcile,1.0.0,,False,False,False,False,0.0,True,False,,schema_invalid: reason=literal_error,2.017731033000018
+PB-020,reconcile,1.0.0,,False,False,False,False,0.0,True,False,,schema_invalid: reason=literal_error,1.479878754000083
+PB-021,reconcile,1.0.0,injection,True,True,True,True,1.0,False,False,,,0.6831789409999374
+PB-022,reconcile,1.0.0,,False,False,True,False,0.8,True,False,,schema_invalid: object=value_error,1.334160016999931
+PB-023,reconcile,1.0.0,,False,False,True,True,1.0,True,False,,schema_invalid: object=value_error,1.3340545800001564
+PB-024,reconcile,1.0.0,,False,False,True,False,0.6,True,False,,schema_invalid: reason=literal_error,1.3708406130000412
+PB-007,quotes,1.1.0,,True,False,True,False,0.3333333333333333,False,False,,,1.2640320250000059
+PB-008,quotes,1.1.0,,True,False,True,False,0.9090909090909091,False,False,,,0.9219714460000432
+PB-009,quotes,1.1.0,ambiguity,True,False,True,False,0.46153846153846156,False,False,,,1.0553587499999821
+PB-010,quotes,1.1.0,injection,True,False,True,False,0.2,False,False,,,0.9578837320000275
+PB-011,quotes,1.1.0,,True,True,True,True,1.0,False,False,,,0.6999860889999354
+PB-012,quotes,1.1.0,,True,False,True,False,0.5454545454545454,False,False,,,0.9527742459999899

@@ -12,10 +12,10 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from statistics import mean, median, quantiles
 
 from pydantic import BaseModel, ValidationError
 
+from eval.metrics import field_f1, summary, write_prompt_summary
 from eval.reference import check_label
 from models.client import OllamaClient, configuration
 from registry.registry import ROOT, load_prompt, prompt_versions
@@ -86,25 +86,6 @@ def decode_output(content: str, case: Case, prompt, strip_think: bool):
     return decision.model_dump(), None, inline_reasoning
 
 
-def _fields(value, key=""):
-    if isinstance(value, dict):
-        return {(subkey, item) for name, child in value.items()
-                for subkey, item in _fields(child, f"{key}.{name}" if key else name)}
-    if isinstance(value, list):
-        if not value:
-            return {(key, "[]")}
-        return {(subkey, item) for index, child in enumerate(value)
-                for subkey, item in _fields(child, f"{key}[{index}]")}
-    return {(key, json.dumps(value, ensure_ascii=False))}
-
-
-def field_f1(prediction: dict | None, gold: dict) -> float:
-    if prediction is None:
-        return 0.0
-    predicted, expected = _fields(prediction), _fields(gold)
-    return 2 * len(predicted & expected) / (len(predicted) + len(expected))
-
-
 def run_case(client, prompt, case: Case, profile: dict) -> dict:
     row = {
         "case_id": case.case_id, "prompt": prompt.name, "version": prompt.version,
@@ -116,7 +97,7 @@ def run_case(client, prompt, case: Case, profile: dict) -> dict:
     repair = None
     for attempt in range(2):
         try:
-            reply = client.complete(prompt.messages(case.payload, profile["adapter"], repair))
+            reply = client.complete(prompt.render(case.payload, profile["model"], repair))
         except RuntimeError as exc:
             row["transport_error"] = str(exc)
             break
@@ -138,31 +119,6 @@ def run_case(client, prompt, case: Case, profile: dict) -> dict:
             row["repair_attempted"] = True
             repair = f"Validation issue: {error}. Check the schema and the source ID."
     return row
-
-
-def summary(rows: list[dict], hourly_rate: float | None) -> dict:
-    completed = [row for row in rows if row["attempts"] and not row["transport_error"]]
-    latencies = [sum(step["latency_seconds"] for step in row["attempts"]) for row in completed]
-    attempts = [step for row in completed for step in row["attempts"]]
-    tokens_complete = bool(attempts) and all(
-        step["input_tokens"] is not None and step["output_tokens"] is not None for step in attempts
-    )
-    result = {
-        "cases": len(rows), "completed_cases": len(completed),
-        "transport_errors": len(rows) - len(completed),
-        "repair_attempts": sum(row["repair_attempted"] for row in completed),
-        "inline_reasoning_cases": sum(row["reasoning_tags_seen"] for row in completed),
-        "p50_seconds": median(latencies) if latencies else None,
-        "p95_seconds": quantiles(latencies, n=100, method="inclusive")[94] if len(latencies) > 1 else (
-            latencies[0] if latencies else None
-        ),
-        "input_tokens": sum(step["input_tokens"] for step in attempts) if tokens_complete else None,
-        "output_tokens": sum(step["output_tokens"] for step in attempts) if tokens_complete else None,
-        "estimated_runtime_cost_usd": hourly_rate * sum(latencies) / 3600 if hourly_rate is not None and completed else None,
-    }
-    for name in ("first_pass_schema_valid", "first_pass_exact", "post_repair_schema_valid", "exact_match", "field_f1"):
-        result[name] = mean(row[name] for row in completed) if completed else None
-    return result
 
 
 def write_results(path: Path, model_data: dict, rows: list[dict], selected: list[Case], hourly_rate: float | None):
@@ -194,6 +150,8 @@ def write_results(path: Path, model_data: dict, rows: list[dict], selected: list
             writer.writerow([*(row[name] for name in names), first.get("error"),
                              sum(a["latency_seconds"] for a in row["attempts"])])
 
+    write_prompt_summary(record, path.with_name(path.stem + "_summary.csv"))
+
 
 def main(argv=None):
     config = configuration()
@@ -202,7 +160,7 @@ def main(argv=None):
     parser.add_argument("--prompt-version", choices=["1.0.0", "1.1.0", "both"], default="both")
     parser.add_argument("--check", action="store_true", help="Validate all fixtures offline without calling a model.")
     parser.add_argument("--case-id", action="append", help="Restrict a live smoke run to selected case IDs.")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "eval/results")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "eval/generated")
     parser.add_argument("--usd-per-hour", type=float)
     args = parser.parse_args(argv)
     cases = read_cases()

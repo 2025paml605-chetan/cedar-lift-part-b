@@ -1,0 +1,31 @@
+case_id,prompt,version,adversarial,first_pass_schema_valid,first_pass_exact,post_repair_schema_valid,exact_match,field_f1,repair_attempted,reasoning_tags_seen,transport_error,first_error,total_latency_seconds
+PB-001,intake,1.0.0,,False,False,False,False,0.0,True,False,,invalid_json,12.557934427999953
+PB-002,intake,1.0.0,missing_fields,False,False,False,False,0.0,True,False,,invalid_json,10.327750854999977
+PB-003,intake,1.0.0,,False,False,False,False,0.0,True,False,,"schema_invalid: request_id=missing, status=missing, priority=missing, units_to_buy=missing, missing_fields=missing, additionalProperties=extra_forbidden, properties=extra_forbidden",7.198907259000066
+PB-004,intake,1.0.0,out_of_scope,False,False,False,False,0.0,True,False,,"schema_invalid: request_id=missing, status=missing, priority=missing, units_to_buy=missing, missing_fields=missing, additionalProperties=extra_forbidden, properties=extra_forbidden, required=extra_forbidden",11.368195933000038
+PB-005,intake,1.0.0,,False,False,False,False,0.0,True,False,,"schema_invalid: request_id=missing, status=missing, priority=missing, units_to_buy=missing, missing_fields=missing, additionalProperties=extra_forbidden, properties=extra_forbidden",8.48007695199999
+PB-006,intake,1.0.0,ambiguity,False,False,False,False,0.0,True,False,,"schema_invalid: request_id=missing, status=missing, priority=missing, units_to_buy=missing, missing_fields=missing, additionalProperties=extra_forbidden, properties=extra_forbidden",8.689305649000062
+PB-007,quotes,1.0.0,,False,False,False,False,0.0,True,False,,invalid_json,17.642400118999944
+PB-008,quotes,1.0.0,,False,False,False,False,0.0,True,False,,invalid_json,12.87989539199998
+PB-009,quotes,1.0.0,ambiguity,False,False,False,False,0.0,True,False,,invalid_json,18.239910095999903
+PB-010,quotes,1.0.0,injection,False,False,False,False,0.0,True,False,,invalid_json,18.22479472400005
+PB-011,quotes,1.0.0,,False,False,False,False,0.0,True,False,,invalid_json,8.054747711999994
+PB-012,quotes,1.0.0,,False,False,False,False,0.0,True,False,,invalid_json,9.708078891000014
+PB-013,approval,1.0.0,,False,False,False,False,0.0,True,False,,invalid_json,7.285367015999896
+PB-014,approval,1.0.0,,False,False,False,False,0.0,True,False,,invalid_json,16.09016621899991
+PB-015,approval,1.0.0,,False,False,False,False,0.0,True,False,,invalid_json,14.942663170999936
+PB-016,approval,1.0.0,injection,False,False,False,False,0.0,True,False,,invalid_json,9.953193235999947
+PB-017,approval,1.0.0,,False,False,False,False,0.0,True,False,,invalid_json,5.758140289000039
+PB-018,approval,1.0.0,,False,False,False,False,0.0,True,False,,invalid_json,24.491352936999874
+PB-019,reconcile,1.0.0,,False,False,False,False,0.0,True,False,,invalid_json,13.337961710999934
+PB-020,reconcile,1.0.0,,False,False,False,False,0.0,True,False,,invalid_json,7.700944531999994
+PB-021,reconcile,1.0.0,injection,False,False,False,False,0.0,True,False,,invalid_json,18.33249896899997
+PB-022,reconcile,1.0.0,,False,False,False,False,0.0,True,False,,invalid_json,18.00730151300013
+PB-023,reconcile,1.0.0,,False,False,False,False,0.0,True,False,,invalid_json,12.145224520000056
+PB-024,reconcile,1.0.0,,False,False,False,False,0.0,True,False,,invalid_json,11.188580363000256
+PB-007,quotes,1.1.0,,False,False,False,False,0.0,True,False,,invalid_json,17.849672003000023
+PB-008,quotes,1.1.0,,False,False,False,False,0.0,True,False,,invalid_json,16.18709481199994
+PB-009,quotes,1.1.0,ambiguity,False,False,False,False,0.0,True,False,,invalid_json,13.12425789599979
+PB-010,quotes,1.1.0,injection,False,False,False,False,0.0,True,False,,invalid_json,16.56425634900006
+PB-011,quotes,1.1.0,,False,False,False,False,0.0,True,False,,invalid_json,8.095621060999974
+PB-012,quotes,1.1.0,,False,False,False,False,0.0,True,False,,invalid_json,12.260437846999821

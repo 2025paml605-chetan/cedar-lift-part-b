@@ -3,8 +3,10 @@
 .venv/
 __pycache__/
 *.py[cod]
-eval/results/
+eval/generated/
+part_b_live_evidence/
 models/cache/
 artifacts/
 /part_b_colab_source.zip
 /docs/Part_B_Report_Draft.pdf
+/docs/Part_B_Report.pdf
