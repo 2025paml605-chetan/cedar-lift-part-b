@@ -1,6 +1,6 @@
 # Part B versioned prompt registry
 
-This individual project evaluates maintenance spare-parts purchasing for the simulated Cedar Lift Services. The workflow covers intake, quote selection, approval routing, and receipt reconciliation. All 24 hand-labeled cases use synthetic data. [Report](report.pdf) · [Purchasing policy](POLICY.md) · [Data statement](data/DATA_STATEMENT.md)
+This individual project evaluates maintenance spare-parts purchasing for the simulated Cedar Lift Services. The workflow covers intake, quote selection, approval routing, and receipt reconciliation. All 24 hand-labeled cases use synthetic data. [PDF report](report.pdf) · [Editable Word report](Chetan_Member2_report_PartB.docx) · [Purchasing policy](POLICY.md) · [Data statement](data/DATA_STATEMENT.md)
 
 ## Verify the project
 
