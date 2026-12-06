@@ -14,7 +14,7 @@ from reportlab.graphics.shapes import Drawing, Line, Polygon, Rect, String
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
-from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import PageBreak, Paragraph, Preformatted, SimpleDocTemplate, Spacer, Table, TableStyle
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -33,6 +33,7 @@ PAGE = (595.28, 841.89)
 WIDTH = PAGE[0] - 104
 BASELINE = "1.0.0"
 REVISION = "1.1.0"
+REPO_URL = "https://github.com/2025paml605-chetan/cedar-lift-part-b"
 
 
 def read_evidence(data, profile, cases):
@@ -160,10 +161,19 @@ def build(output, runs, cases):
     styles.add(ParagraphStyle("ReportCell", fontSize=9, leading=12, textColor=INK, alignment=TA_LEFT))
     styles.add(ParagraphStyle("ReportColumn", parent=styles["ReportCell"], textColor=colors.white,
                               fontName="Helvetica-Bold"))
+    styles.add(ParagraphStyle("ReportCode", fontName="Courier", fontSize=8.5, leading=11,
+                              textColor=INK, leftIndent=8, spaceAfter=9))
     story = []
 
     def paragraph(value, style="ReportBody"):
         story.append(Paragraph(escape(value), styles[style]))
+
+    def link(label, url):
+        markup = f'<link href="{escape(url, quote=True)}" color="#125A60"><u>{escape(label)}</u></link>'
+        story.append(Paragraph(markup, styles["ReportBody"]))
+
+    def commands(*lines):
+        story.append(Preformatted("\n".join(lines), styles["ReportCode"]))
 
     def table(head, rows, widths):
         cells = [[Paragraph(escape(str(value)), styles["ReportColumn"]) for value in head]]
@@ -204,6 +214,7 @@ def build(output, runs, cases):
     paragraph("Spare-parts purchasing", "ReportTitle")
     paragraph("Part B  |  Versioned Prompt Registry and Model Migration")
     paragraph("Chetan  |  Group G10, Member 2")
+    link(REPO_URL, REPO_URL)
     if complete:
         executions = sum(len(data["rows"]) for data in runs.values())
         paragraph(f"{executions} CASE EXECUTIONS  /  THREE OPEN-WEIGHT MODEL FAMILIES", "ReportKicker")
@@ -244,6 +255,10 @@ def build(output, runs, cases):
     paragraph("All records and thresholds are synthetic. Organization, item, vendor, purchase-order and receipt "
               "identifiers are fictional. The benchmark contains no employer records, client names, personal "
               "contact data, payment details, or credentials. Monetary figures are illustrative whole INR values.")
+    paragraph("AI-assistant declaration", "ReportSubhead")
+    paragraph("Codex assisted with the software, report preparation, and drafting of the policy, prompt text, "
+              "and golden cases. The measurements come from the supplied Colab logs. The assignment reserves "
+              "the prompts, business rules, golden set and analysis for the student’s own work.")
 
     stage("Apply", "Registry architecture and inventory")
     paragraph("The Python registry looks up a prompt by ID and semantic version. The versioned policy in "
@@ -435,21 +450,27 @@ def build(output, runs, cases):
     paragraph("Track schema and repair rates, decision overrides, hold releases, latency and token budgets per "
               "prompt. Review drift in exception types and supplier eligibility. Require approval for registry "
               "changes and place a limit on repair calls. A human owns the final purchasing decision.")
-    if runs:
-        digest_lines = [f"{data['model']['model']} {data['model']['digest'][:12]}"
-                        for data in runs.values()]
-        paragraph("Reproducibility", "ReportSubhead")
-        paragraph("The full digests, GPU driver, runtime settings and timestamps are in the submitted JSON logs. "
-                  "The recorded digest prefixes are " + ", ".join(digest_lines) +
-                  ". First-call model loading is included, so small per-stage P95s can be sensitive to cold starts. "
-                  "README.md documents the evaluation command and report rebuild.")
-    paragraph("AI-assistant declaration", "ReportSubhead")
-    paragraph("Codex assisted with the software, report preparation, and drafting of the policy, prompt text, "
-              "and golden cases. The measurements come from the supplied Colab logs. The assignment reserves "
-              "the prompts, business rules, golden set and analysis for the student’s own work.")
-    paragraph("Sources", "ReportSubhead")
-    paragraph("The business rules and data handling statement are in the individual repository. Publisher "
-              "documentation is linked in README.md for the gpt-oss tokenizer and the three model distributions.")
+    paragraph("Reproduce the submitted results", "ReportSubhead")
+    paragraph("Use Python 3.10 or newer. The report builder reads the versioned Colab JSON in eval/results/ "
+              "and checks the fixture, model profile, and prompt hashes. The tokenizer downloads its vocabulary "
+              "on first use.")
+    commands(f"git clone {REPO_URL}.git",
+             "cd cedar-lift-part-b",
+             "python -m venv .venv",
+             ". .venv/bin/activate",
+             "python -m pip install -r requirements.txt",
+             "python evaluate.py --check",
+             "python token_count.py",
+             "python docs/build_report.py --require-complete")
+    paragraph("Run a fresh evaluation", "ReportSubhead")
+    paragraph("With Ollama installed, start the server with ollama serve in another terminal if needed. "
+              "Pull the three models and run both prompt versions.")
+    commands(*(f"ollama pull {profile['model']}" for profile in profiles.values()),
+             "python evaluate.py --model all --prompt-version both --usd-per-hour 1.00")
+    paragraph("Fresh evidence goes to eval/generated/. Rebuild the PDF from it with the command below. "
+              "The run logs include model digests, hardware, and settings. First-call loading can affect latency.")
+    commands("python docs/build_report.py --results-dir eval/generated --require-complete")
+    link("README with the GPU Colab and VS Code run steps", f"{REPO_URL}/blob/main/README.md")
 
     def footer(canvas, document):
         canvas.setStrokeColor(colors.HexColor("#ACC4C4"))
